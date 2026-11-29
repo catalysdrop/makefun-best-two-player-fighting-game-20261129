@@ -10,7 +10,7 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier, DossierError, type DossierCaps } from './vendor/makefun-game.ts';
@@ -43,4 +43,10 @@ try {
   // you read this before you submit.
   console.error(`main.ts: no dossier.json written: ${err.message}`);
   process.exitCode = 1;
+}
+
+// A one-line summary on stdout, so a local run shows what was handed in.
+if (process.exitCode !== 1) {
+  const dossierBytes = statSync(join(out, 'dossier.json')).size;
+  console.log(`Ember & Gale — Rooftop Rumble: dossier.json (${dossierBytes} bytes) written to ${out}`);
 }
